@@ -303,37 +303,7 @@ namespace WinFormsApp1
                     txthighcore.TextAlign = ContentAlignment.MiddleCenter;
                 }
             }
-            else
-            {
-                for (int i = Snake.Count - 1; i >= 0; i--)
-                {
-                    for (int o = 0; o < obstacle.Count; o++)
-                    {
 
-                        if (Snake[0].X == obstacle[o].X && Snake[0].Y == obstacle[o].Y)
-                        {
-                            if (Settings.directions == "left")
-                            {
-                                Snake[i].X = Snake[i].X - 2;
-                            }
-                            if (Settings.directions == "right")
-                            {
-                                Snake[i].X = Snake[i].X + 2;
-                            }
-                            if (Settings.directions == "down")
-                            {
-                                Snake[i].X = Snake[i].X + 2;
-                            }
-                            if (Settings.directions == "up")
-                            {
-                                Snake[i].X = Snake[i].X - 2;
-                            }
-                        }
-
-                    }
-
-                }
-            }
         }
         private void levelup()
         {
@@ -395,8 +365,14 @@ namespace WinFormsApp1
             }
             if (choice2.Text.Contains("rapid speed boost after eating"))
             {
-                rapidspeed = rapidspeed / 2;
-
+                if (rapidspeed == 60)
+                {
+                    rapidspeed = snakespeed / 3;
+                }
+                else
+                {
+                    rapidspeed = rapidspeed / 2;
+                }
             }
             if (choice2.Text.Contains("+10% clusterodds"))
             {
@@ -444,9 +420,14 @@ namespace WinFormsApp1
 
             }
             if (choice1.Text.Contains("rapid speed boost after eating"))
-            {
-                rapidspeed = snakespeed / 3;
-
+            {   if (rapidspeed == 60)
+                {
+                    rapidspeed = snakespeed / 3;
+                }
+                else
+                {
+                    rapidspeed = rapidspeed / 2;
+                }
             }
             if (choice1.Text.Contains("+10% clusterodds"))
             {
